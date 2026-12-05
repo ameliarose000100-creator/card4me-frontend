@@ -211,6 +211,14 @@
             >
                 Apply as Agent
             </button>
+            <a
+                id="agentDashboardLink"
+                class="primary-button"
+                href="agent-dashboard.html"
+                style="display:none; margin-top:12px; text-align:center;"
+            >
+                View Earnings Dashboard
+            </a>
 
         </section>
 
@@ -233,6 +241,8 @@
 
     const agentApplyButton =
         document.getElementById("agentApplyButton");
+    const agentDashboardLink =
+        document.getElementById("agentDashboardLink");
 
     function getAgentToken() {
 
@@ -308,6 +318,7 @@
         }
 
         if (data.agent.status === "active") {
+            agentDashboardLink.style.display = "block";
             agentStatus.textContent =
                 "Active";
 

@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="description" content="CARD4ME Agent earnings dashboard">
+    <title>Agent Earnings — CARD4ME</title>
+    <link rel="stylesheet" href="style.css?v=20260921">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+    <style>
+        .agent-dashboard {
+            max-width: 1000px;
+            margin: 35px auto;
+            padding: 0 18px 50px;
+        }
+
+        .agent-heading {
+            margin-bottom: 25px;
+        }
+
+        .agent-heading small {
+            letter-spacing: 2px;
+            font-weight: 700;
+            opacity: .7;
+        }
+
+        .agent-heading h1 {
+            margin: 8px 0;
+        }
+
+        .agent-heading p {
+            opacity: .75;
+        }
+
+        .agent-status {
+            display: inline-block;
+            padding: 7px 13px;
+            border-radius: 30px;
+            background: rgba(0, 190, 120, .12);
+            color: #00b878;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .earnings-total {
+            padding: 28px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+
+        .earnings-total span,
+        .earning-card span {
+            display: block;
+            opacity: .75;
+            font-size: 13px;
+        }
+
+        .earnings-total strong {
+            display: block;
+            font-size: clamp(30px, 7vw, 43px);
+            margin-top: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .earnings-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+            margin-bottom: 25px;
+        }
+
+        .earning-card {
+            padding: 20px;
+            border-radius: 17px;
+            min-width: 0;
+        }
+
+        .earning-card strong {
+            display: block;
+            font-size: 22px;
+            margin: 10px 0 5px;
+            overflow-wrap: anywhere;
+        }
+
+        .earning-card small {
+            opacity: .7;
+        }
+
+        .agent-sales-section {
+            margin-top: 25px;
+            overflow: hidden;
+        }
+
+        .agent-sales-section h2 {
+            margin-bottom: 8px;
+        }
+
+        .agent-sales-list {
+            display: grid;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .agent-sale {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 16px;
+            border-radius: 13px;
+            background: rgba(128, 128, 128, .07);
+        }
+
+        .agent-sale-info {
+            min-width: 0;
+        }
+
+        .agent-sale-info strong,
+        .agent-sale-info small {
+            display: block;
+        }
+
+        .agent-sale-info small {
+            opacity: .65;
+            margin-top: 5px;
+            overflow-wrap: anywhere;
+        }
+
+        .agent-sale-profit {
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .agent-sale-profit strong {
+            display: block;
+            color: #00b878;
+        }
+
+        .agent-sale-profit small {
+            opacity: .65;
+        }
+
+        .agent-message {
+            padding: 18px;
+            border-radius: 13px;
+            background: rgba(128, 128, 128, .08);
+            margin-top: 15px;
+        }
+
+        .agent-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 22px;
+        }
+
+        .agent-actions a {
+            text-decoration: none;
+            text-align: center;
+        }
+
+        @media (max-width: 650px) {
+            .earnings-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .earning-card {
+                padding: 17px;
+            }
+
+            .agent-sale {
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
+        <a href="dashboard.html" class="logo">
+            <span class="logo-mark">C4</span>
+            CARD<span>4</span>ME
+        </a>
+
+        <button
+            class="menu"
+            type="button"
+            onclick="toggleMenu()"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+        >☰</button>
+
+        <div class="nav-links" id="nav">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="wallet.html">Wallet</a>
+            <a href="transaction.html">Transactions</a>
+            <a href="agent.html">Agent Account</a>
+            <a href="account.html">Account</a>
+            <a href="contact.html">Contact</a>
+            <a href="#" onclick="logoutUser(); return false;">Logout</a>
+        </div>
+    </nav>
+</header>
+
+<main class="agent-dashboard">
+
+    <section class="agent-heading">
+        <small>CARD4ME AGENT PROGRAM</small>
+        <h1>Agent Earnings</h1>
+        <p>Track your successful airtime and data sales and your earnings.</p>
+        <span id="agentStatus" class="agent-status">Checking status...</span>
+    </section>
+
+    <section class="account-card earnings-total">
+        <span>Total Agent Earnings</span>
+        <strong id="totalEarnings">₦0.00</strong>
+        <small id="successfulSales">Loading successful sales...</small>
+    </section>
+
+    <section class="earnings-grid">
+
+        <article class="account-card earning-card">
+            <span>📱 Airtime Earnings</span>
+            <strong id="airtimeEarnings">₦0.00</strong>
+            <small id="airtimeSales">0 successful sales</small>
+        </article>
+
+        <article class="account-card earning-card">
+            <span>🌐 Data Earnings</span>
+            <strong id="dataEarnings">₦0.00</strong>
+            <small id="dataSales">0 successful sales</small>
+        </article>
+
+        <article class="account-card earning-card">
+            <span>📊 Total Successful Sales</span>
+            <strong id="salesCount">0</strong>
+            <small>Confirmed transactions</small>
+        </article>
+
+    </section>
+
+    <section class="account-card agent-sales-section">
+        <h2>Recent Sales</h2>
+        <p>Your latest confirmed agent transactions.</p>
+
+        <div id="salesLoading" class="agent-message">
+            Loading your sales history...
+        </div>
+
+        <div
+            id="agentSalesList"
+            class="agent-sales-list"
+            aria-live="polite"
+        ></div>
+    </section>
+
+    <div class="agent-actions">
+        <a href="agent.html" class="primary-button">Agent Account</a>
+        <a href="dashboard.html" class="primary-button">Main Dashboard</a>
+    </div>
+
+</main>
+
+<script src="app.js"></script>
+
+<script>
+"use strict";
+
+const AGENT_API_BASE =
+    "https://card4me-backend-1.onrender.com";
+
+function getAgentDashboardToken() {
+    if (typeof getToken === "function") {
+        return getToken();
+    }
+
+    return sessionStorage.getItem("card4me_token") ||
+        localStorage.getItem("card4me_token");
+}
+
+function formatAgentMoney(amount) {
+    const value = Number(amount);
+
+    return "₦" + (Number.isFinite(value) ? value : 0)
+        .toLocaleString("en-NG", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+}
+
+function escapeAgentDashboardHtml(value) {
+    return String(value ?? "").replace(
+        /[&<>"']/g,
+        character => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        })[character]
+    );
+}
+
+function formatAgentDate(value) {
+    if (!value) return "Date unavailable";
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) {
+        return "Date unavailable";
+    }
+
+    return date.toLocaleString("en-NG", {
+        dateStyle: "medium",
+        timeStyle: "short"
+    });
+}
+
+async function loadAgentEarningsDashboard() {
+    const token = getAgentDashboardToken();
+
+    if (!token) {
+        window.location.replace("login.html");
+        return;
+    }
+
+    const loading = document.getElementById("salesLoading");
+
+    try {
+        const response = await fetch(
+            `${AGENT_API_BASE}/api/agent/dashboard`,
+            {
+                method: "GET",
+                headers: {
+                    "Authorization": `Bearer ${token}`,
+                    "Content-Type": "application/json"
+                }
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            if (response.status === 401) {
+                window.location.replace("login.html");
+                return;
+            }
+
+            throw new Error(
+                result.message || "Unable to load Agent earnings."
+            );
+        }
+
+        const earnings = result.earnings || {};
+        const airtime = earnings.airtime || {};
+        const data = earnings.data || {};
+
+        document.getElementById("agentStatus").textContent =
+            result.agent?.status || "Unknown";
+
+        document.getElementById("totalEarnings").textContent =
+            formatAgentMoney(earnings.total);
+
+        document.getElementById("successfulSales").textContent =
+            `${Number(earnings.successfulSales || 0)} successful sales`;
+
+        document.getElementById("airtimeEarnings").textContent =
+            formatAgentMoney(airtime.earnings);
+
+        document.getElementById("airtimeSales").textContent =
+            `${Number(airtime.sales || 0)} successful sales`;
+
+        document.getElementById("dataEarnings").textContent =
+            formatAgentMoney(data.earnings);
+
+        document.getElementById("dataSales").textContent =
+            `${Number(data.sales || 0)} successful sales`;
+
+        document.getElementById("salesCount").textContent =
+            Number(earnings.successfulSales || 0).toLocaleString("en-NG");
+
+        const sales = Array.isArray(result.recentSales)
+            ? result.recentSales
+            : [];
+
+        loading.style.display = "none";
+
+        const salesList = document.getElementById("agentSalesList");
+
+        if (!sales.length) {
+            salesList.innerHTML = `
+                <div class="agent-message">
+                    No successful agent sales recorded yet.
+                    Your confirmed airtime and data sales will appear here.
+                </div>
+            `;
+            return;
+        }
+
+        salesList.innerHTML = sales.map(sale => {
+            const service =
+                String(sale.serviceType || "").toLowerCase();
+
+            const serviceName =
+                service === "airtime" ? "Airtime Purchase" :
+                service === "data" ? "Data Purchase" :
+                "Agent Sale";
+
+            return `
+                <article class="agent-sale">
+                    <div class="agent-sale-info">
+                        <strong>${serviceName}</strong>
+                        <small>
+                            Reference: ${
+                                escapeAgentDashboardHtml(
+                                    sale.reference || sale.transactionId
+                                )
+                            }
+                        </small>
+                        <small>${formatAgentDate(sale.createdAt)}</small>
+                        <small>
+                            Customer: ${formatAgentMoney(sale.customerAmount)}
+                            · Agent cost: ${formatAgentMoney(sale.agentCost)}
+                        </small>
+                    </div>
+
+                    <div class="agent-sale-profit">
+                        <strong>+${formatAgentMoney(sale.profit)}</strong>
+                        <small>Earned</small>
+                    </div>
+                </article>
+            `;
+        }).join("");
+
+    } catch (error) {
+        console.error("Agent earnings dashboard error:", error);
+
+        loading.textContent =
+            error.message || "Unable to load sales history. Please try again.";
+    }
+}
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function () {
+        if (
+            typeof requireLogin === "function" &&
+            !requireLogin()
+        ) {
+            return;
+        }
+
+        loadAgentEarningsDashboard();
+    }
+);
+</script>
+
+</body>
+</html>
