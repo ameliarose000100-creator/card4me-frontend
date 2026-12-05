@@ -208,29 +208,37 @@
 <body>
 
 <header class="site-header">
-    <div class="logo">CARD4ME</div>
+    <nav class="nav" aria-label="Main navigation">
 
-    <button
-        type="button"
-        class="menu-btn"
-        onclick="toggleMenu()"
-        aria-label="Open menu"
-        aria-expanded="false"
-    >
-        ☰
-    </button>
+        <a href="dashboard.html" class="logo" aria-label="CARD4ME Dashboard">
+            <span class="logo-mark">C4</span>
+            CARD<span>4</span>ME
+        </a>
 
-    <nav id="mainNav">
-        <a href="dashboard.html">Dashboard</a>
-        <a href="wallet.html">Wallet</a>
-        <a href="services.html">Services</a>
-        <a href="transaction.html">Transactions</a>
-        <a href="community.html">Community</a>
-        <a href="news.html">News</a>
-        <a href="account.html">Account</a>
-        <a href="#" onclick="logoutUser(); return false;">Logout</a>
+        <button
+            class="menu"
+            type="button"
+            onclick="toggleMenu()"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+        >☰</button>
+
+        <div class="nav-links" id="nav">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="airtime.html">Airtime</a>
+            <a href="data.html">Data</a>
+            <a href="wallet.html">Wallet</a>
+            <a href="transaction.html">Transactions</a>
+            <a href="account.html">Account</a>
+            <a href="referral.html" class="active">Referral</a>
+            <a href="community.html">Community</a>
+            <a href="contact.html">Contact</a>
+            <a href="ai-help.html">Live Chat</a>
+            <a href="#" onclick="logoutUser(); return false;">Logout</a>
+        </div>
     </nav>
 </header>
+
 
 <main class="referral-page">
 

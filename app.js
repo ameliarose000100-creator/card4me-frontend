@@ -1693,7 +1693,8 @@ function showCard4MeTransactionResult({
     status = "success",
     title = "",
     message = "",
-    details = []
+    details = [],
+    clearPhoneOnDone = false
 } = {}) {
 
     const existing =
@@ -1775,7 +1776,7 @@ function showCard4MeTransactionResult({
             <button
                 type="button"
                 class="card4me-transaction-done"
-                onclick="closeCard4MeTransactionResult()"
+                onclick="closeCard4MeTransactionResult(${clearPhoneOnDone})"
             >
                 Done
             </button>
@@ -1787,7 +1788,7 @@ function showCard4MeTransactionResult({
 }
 
 
-function closeCard4MeTransactionResult() {
+function closeCard4MeTransactionResult(clearPhone = false) {
 
     const element =
         document.getElementById(
@@ -1796,6 +1797,69 @@ function closeCard4MeTransactionResult() {
 
     if (element) {
         element.remove();
+    }
+
+    if (clearPhone) {
+
+        const phoneInput =
+            document.getElementById("dphone");
+
+        const networkSelect =
+            document.getElementById("dnetwork");
+
+        const planSelect =
+            document.getElementById("bundle");
+
+        const amountInput =
+            document.getElementById("dataAmount");
+
+        const planSelectBox =
+            document.getElementById("card4mePlanSelect");
+
+        const planTrigger =
+            document.getElementById("card4mePlanTrigger");
+
+        const planLabel =
+            document.getElementById("card4mePlanLabel");
+
+        const planMenu =
+            document.getElementById("card4mePlanMenu");
+
+        if (phoneInput) {
+            phoneInput.value = "";
+        }
+
+        if (networkSelect) {
+            networkSelect.value = "";
+        }
+
+        if (typeof filterDataPlans === "function") {
+            filterDataPlans();
+        }
+
+        if (planSelect) {
+            planSelect.value = "";
+        }
+
+        if (amountInput) {
+            amountInput.value = "";
+        }
+
+        if (planLabel) {
+            planLabel.textContent = "Select a data plan";
+        }
+
+        if (planMenu) {
+            planMenu.innerHTML = "";
+        }
+
+        if (planSelectBox) {
+            planSelectBox.classList.remove("open");
+        }
+
+        if (planTrigger) {
+            planTrigger.setAttribute("aria-expanded", "false");
+        }
     }
 }
 
@@ -4236,7 +4300,7 @@ function filterDataPlans() {
         option.value = String(plan.plan_id);
 
         option.textContent =
-            `${plan.data_size || plan.plan_name} - ₦${Number(plan.price).toLocaleString()}${plan.validity ? ` (${plan.validity})` : ""}`;
+            `${plan.data_size || plan.plan_name} - ₦${Number(plan.price).toLocaleString()}${plan.validity ? ` (${plan.validity})` : ""}${plan.is_agent ? " • Agent price" : ""}`;
 
         planSelect.appendChild(option);
 
@@ -4365,6 +4429,7 @@ async function dataPurchase(event) {
 
         showCard4MeTransactionResult({
             status: "success",
+            clearPhoneOnDone: true,
             title: "Transaction Successful",
             message:
                 result.message ||
@@ -4397,11 +4462,20 @@ async function dataPurchase(event) {
         );
 
         showCard4MeTransactionResult({
-            status: "failed",
-            title: "Transaction Failed",
+            status: "pending",
+            title: "Check Transaction Status",
             message:
-                error.message ||
-                "Unable to purchase data."
+                "We could not confirm the final status of this data purchase. Please check your transaction history before trying again. If your wallet was debited, do not purchase again until the status is confirmed.",
+            details: [
+                {
+                    label: "Network",
+                    value: network
+                },
+                {
+                    label: "Phone",
+                    value: maskCard4MePhone(phone)
+                }
+            ]
         });
 
     }

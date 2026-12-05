@@ -11,83 +11,38 @@
   
 </head><body class="auth-checking"><!-- HEADER -->  
   
-<header>  
-  
-    <nav class="nav">  
-  
-        <a  
-            href="dashboard.html"  
-            class="logo"  
-            aria-label="CARD4ME Dashboard"  
-        >  
-  
-            <span class="logo-mark">  
-                C4  
-            </span>  
-  
-            CARD<span>4</span>ME  
-  
-        </a>  
-  
-  
-        <button  
-            class="menu"  
-            type="button"  
-            aria-label="Open navigation menu"  
-        >  
-            ☰  
-        </button>  
-  
-  
-        <div  
-            class="nav-links"  
-            id="nav"  
-        >  
-  
-            <a href="dashboard.html">  
-                Dashboard  
-            </a>  
-  
-            <a  
-                href="airtime.html"  
-                class="active"  
-            >  
-                Airtime  
-            </a>  
-  
-            <a href="data.html">  
-                Data  
-            </a>  
-  
-            <a href="wallet.html">  
-                Wallet  
-            </a>  
-  
-            <a href="transaction.html">  
-                Transactions  
-            </a>  
-  
+<header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
 
-            <a href="community.html">
-                Community
-            </a>
+        <a href="dashboard.html" class="logo" aria-label="CARD4ME Dashboard">
+            <span class="logo-mark">C4</span>
+            CARD<span>4</span>ME
+        </a>
 
-            <a href="contact.html">  
-                Contact  
-            </a>  
+        <button
+            class="menu"
+            type="button"
+            onclick="toggleMenu()"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+        >☰</button>
+
+        <div class="nav-links" id="nav">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="airtime.html" class="active">Airtime</a>
+            <a href="data.html">Data</a>
+            <a href="wallet.html">Wallet</a>
+            <a href="transaction.html">Transactions</a>
+            <a href="account.html">Account</a>
+            <a href="referral.html">Referral</a>
+            <a href="community.html">Community</a>
+            <a href="contact.html">Contact</a>
+            <a href="ai-help.html">Live Chat</a>
+            <a href="#" onclick="logoutUser(); return false;">Logout</a>
+        </div>
+    </nav>
+</header>
   
-            <a  
-                href="#"  
-                onclick="logout(); return false;"  
-            >  
-                Logout  
-            </a>  
-  
-        </div>  
-  
-    </nav>  
-  
-</header>  
   
   
   

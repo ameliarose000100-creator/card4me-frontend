@@ -18,84 +18,38 @@
 
 <body>
 
-<header>
+<header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
 
-    <nav class="nav">
-
-        <a
-            href="index.html"
-            class="logo"
-            aria-label="CARD4ME Dashboard"
-        >
-
-            <span class="logo-mark">
-                C4
-            </span>
-
+        <a href="dashboard.html" class="logo" aria-label="CARD4ME Dashboard">
+            <span class="logo-mark">C4</span>
             CARD<span>4</span>ME
-
         </a>
-
 
         <button
             class="menu"
             type="button"
-            aria-label="Open navigation menu"
             onclick="toggleMenu()"
-        >
-            ☰
-        </button>
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+        >☰</button>
 
-
-        <div
-            class="nav-links"
-            id="nav"
-        >
-
-            <a href="index.html">
-                Dashboard
-            </a>
-
-            <a href="airtime.html">
-                Airtime
-            </a>
-
-            <a
-                href="data.html"
-                class="active"
-            >
-                Data
-            </a>
-
-            <a href="wallet.html">
-                Wallet
-            </a>
-
-            <a href="transaction.html">
-                Transactions
-            </a>
-
-
-            <a href="community.html">
-                Community
-            </a>
-
-            <a href="contact.html">
-                Contact
-            </a>
-
-            <a
-                href="#"
-                onclick="logout(); return false;"
-            >
-                Logout
-            </a>
-
+        <div class="nav-links" id="nav">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="airtime.html">Airtime</a>
+            <a href="data.html" class="active">Data</a>
+            <a href="wallet.html">Wallet</a>
+            <a href="transaction.html">Transactions</a>
+            <a href="account.html">Account</a>
+            <a href="referral.html">Referral</a>
+            <a href="community.html">Community</a>
+            <a href="contact.html">Contact</a>
+            <a href="ai-help.html">Live Chat</a>
+            <a href="#" onclick="logoutUser(); return false;">Logout</a>
         </div>
-
     </nav>
-
 </header>
+
 
 
 <main class="page">

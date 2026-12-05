@@ -8,6 +8,12 @@ const input = document.getElementById("aiHelpInput");
 const sendButton = document.getElementById("aiHelpSend");
 const messages = document.getElementById("aiChatMessages");
 
+/*
+ * Temporary conversation context for this page session.
+ * Only the most recent 6 messages are sent to the backend.
+ */
+const conversationHistory = [];
+
 function addMessage(type, text) {
     const wrapper = document.createElement("div");
 
@@ -71,7 +77,8 @@ async function askAI(question) {
                     "Content-Type": "application/json"
                 },
                 body: JSON.stringify({
-                    question: cleanQuestion
+                    question: cleanQuestion,
+                    history: conversationHistory.slice(-6)
                 })
             }
         );
@@ -85,11 +92,28 @@ async function askAI(question) {
             );
         }
 
-        addMessage(
-            "bot",
+        const answer =
             data.answer ||
-            "I couldn't generate an answer for that question."
-        );
+            "I couldn't generate an answer for that question.";
+
+        addMessage("bot", answer);
+
+        conversationHistory.push({
+            role: "user",
+            message: cleanQuestion
+        });
+
+        conversationHistory.push({
+            role: "assistant",
+            message: answer
+        });
+
+        if (conversationHistory.length > 6) {
+            conversationHistory.splice(
+                0,
+                conversationHistory.length - 6
+            );
+        }
     } catch (error) {
         console.error("AI HELP ERROR:", error);
 

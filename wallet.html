@@ -38,22 +38,13 @@
          HEADER
     ========================================== -->
 
-    <header class="nav">
+    <header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
 
-        <a
-            class="logo"
-            href="index.html"
-            aria-label="CARD4ME Home"
-        >
-
-            <span class="logo-mark">
-                C4
-            </span>
-
-            <span class="logo-text">CARD<span>4</span>ME</span>
-
+        <a href="dashboard.html" class="logo" aria-label="CARD4ME Dashboard">
+            <span class="logo-mark">C4</span>
+            CARD<span>4</span>ME
         </a>
-
 
         <button
             class="menu"
@@ -61,46 +52,24 @@
             onclick="toggleMenu()"
             aria-label="Open navigation menu"
             aria-expanded="false"
-        >
-            ☰
-        </button>
+        >☰</button>
 
+        <div class="nav-links" id="nav">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="airtime.html">Airtime</a>
+            <a href="data.html">Data</a>
+            <a href="wallet.html" class="active">Wallet</a>
+            <a href="transaction.html">Transactions</a>
+            <a href="account.html">Account</a>
+            <a href="referral.html">Referral</a>
+            <a href="community.html">Community</a>
+            <a href="contact.html">Contact</a>
+            <a href="ai-help.html">Live Chat</a>
+            <a href="#" onclick="logoutUser(); return false;">Logout</a>
+        </div>
+    </nav>
+</header>
 
-        <nav
-            class="nav-links"
-            id="nav"
-            aria-label="Main navigation"
-        >
-
-            <a href="dashboard.html">
-                Dashboard
-            </a>
-
-            <a href="services.html">
-                Services
-            </a>
-
-            <!-- Correct filename -->
-
-
-            <a href="community.html">
-                Community
-            </a>
-
-            <a href="transaction.html">
-                Transactions
-            </a>
-
-            <button
-                type="button"
-                onclick="logoutUser()"
-            >
-                Logout
-            </button>
-
-        </nav>
-
-    </header>
 
 
 

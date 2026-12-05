@@ -66,25 +66,13 @@ async function loadTransactions() {
 
     try {
 
-        const response =
-            await fetch(
-                `${CARD4ME_API}/api/transactions/${encodeURIComponent(user.id)}`,
-                {
-                    headers: {
-                        Authorization:
-                            "Bearer " +
-                            (typeof getToken === "function"
-                                ? getToken()
-                                : sessionStorage.getItem("card4me_token"))
-                    }
-                }
+        const data =
+            await apiRequest(
+                `/api/transactions/${encodeURIComponent(user.id)}`
             );
 
-        const data =
-            await response.json();
-
         if (
-            !response.ok ||
+            !data ||
             !data.success
         ) {
 
@@ -303,6 +291,33 @@ async function loadTransactions() {
                     }
                 `;
 
+                // Make the transaction card open its receipt.
+                item.style.cursor = "pointer";
+                item.setAttribute("role", "button");
+                item.setAttribute("tabindex", "0");
+                item.setAttribute(
+                    "aria-label",
+                    "View receipt for " + getTransactionLabel(type)
+                );
+
+                item.addEventListener("click", function (event) {
+                    if (event.target.closest(".requery-data-button")) {
+                        return;
+                    }
+
+                    showTransactionReceipt(transaction);
+                });
+
+                item.addEventListener("keydown", function (event) {
+                    if (
+                        (event.key === "Enter" || event.key === " ") &&
+                        event.target === item
+                    ) {
+                        event.preventDefault();
+                        showTransactionReceipt(transaction);
+                    }
+                });
+
                 list.appendChild(
                     item
                 );
@@ -320,13 +335,349 @@ async function loadTransactions() {
         if (message) {
 
             message.textContent =
-                "Unable to connect to the CARD4ME server.";
+                error.message ||
+                "Unable to load transactions.";
 
         }
 
     }
 
 }
+
+
+/* =========================================
+   CARD4ME TRANSACTION RECEIPT
+========================================= */
+
+function showTransactionReceipt(transaction) {
+
+    if (!transaction || typeof transaction !== "object") {
+        return;
+    }
+
+    const rawDetails = transaction.details || {};
+
+    let details = {};
+
+    try {
+        details = typeof rawDetails === "string"
+            ? JSON.parse(rawDetails)
+            : rawDetails;
+    } catch (error) {
+        details = {};
+    }
+
+    if (!details || typeof details !== "object") {
+        details = {};
+    }
+
+    const type = String(transaction.type || "transaction");
+    const typeLower = type.toLowerCase();
+
+    const isAirtime = typeLower.includes("airtime");
+    const isData = typeLower.includes("data");
+
+    const amount = Number(transaction.amount || 0);
+
+    const formattedAmount = "₦" + (
+        Number.isFinite(amount) ? amount : 0
+    ).toLocaleString("en-NG", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+
+    const status = String(transaction.status || "pending")
+        .trim()
+        .toLowerCase();
+
+    const date = transaction.created_at
+        ? new Date(transaction.created_at).toLocaleString()
+        : "Date unavailable";
+
+    const receiptRows = [];
+
+    function addRow(label, value) {
+        if (
+            value !== undefined &&
+            value !== null &&
+            String(value).trim() !== ""
+        ) {
+            receiptRows.push(`
+                <div class="c4m-receipt-row">
+                    <span>${escapeTransactionText(label)}</span>
+                    <strong>${escapeTransactionText(value)}</strong>
+                </div>
+            `);
+        }
+    }
+
+    addRow("Service", getTransactionLabel(type));
+
+    if (details.network) {
+        addRow("Network", String(details.network).toUpperCase());
+    }
+
+    if (isAirtime || isData) {
+        // Display the exact recipient saved by the backend.
+        addRow("Recipient", details.phone);
+    }
+
+    if (isData) {
+        addRow("Data plan", details.plan_name);
+        addRow("Plan code", details.variation_code);
+    }
+
+    if (isAirtime && details.airtime_amount !== undefined) {
+        addRow("Airtime value", "₦" + Number(
+            details.airtime_amount
+        ).toLocaleString("en-NG", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        }));
+    }
+
+    addRow("Transaction ID", transaction.id);
+    addRow("Reference", transaction.reference);
+    addRow("Date and time", date);
+    addRow("Payment method", "CARD4ME Wallet");
+
+    const statusColor = (
+        status === "success" ||
+        status === "successful" ||
+        status === "completed"
+    ) ? "#16a34a" : (
+        status === "failed" ||
+        status === "cancelled" ||
+        status === "canceled"
+    ) ? "#dc2626" : "#d97706";
+
+    const existing = document.getElementById("card4meReceiptOverlay");
+
+    if (existing) {
+        existing.remove();
+    }
+
+    const overlay = document.createElement("div");
+    overlay.id = "card4meReceiptOverlay";
+
+    overlay.innerHTML = `
+        <div class="c4m-receipt-window"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="c4mReceiptTitle">
+
+            <div class="c4m-receipt-header">
+                <div class="c4m-receipt-logo">C4</div>
+                <strong>CARD4ME</strong>
+                <button type="button"
+                        class="c4m-receipt-close"
+                        aria-label="Close receipt">
+                    &times;
+                </button>
+            </div>
+
+            <div class="c4m-receipt-body">
+
+                <div class="c4m-receipt-success">
+                    <div class="c4m-receipt-check">✓</div>
+                    <h2 id="c4mReceiptTitle">Transaction Receipt</h2>
+                    <span style="color:${statusColor}">
+                        ${escapeTransactionText(status.toUpperCase())}
+                    </span>
+                </div>
+
+                <div class="c4m-receipt-amount">
+                    <span>Transaction Amount</span>
+                    <strong>${formattedAmount}</strong>
+                </div>
+
+                <div class="c4m-receipt-details">
+                    ${receiptRows.join("")}
+                </div>
+
+                <p class="c4m-receipt-thanks">
+                    Thank you for choosing CARD4ME.
+                    We appreciate your trust.
+                </p>
+
+            </div>
+        </div>
+    `;
+
+    overlay.style.cssText = `
+        position:fixed;
+        inset:0;
+        z-index:999999;
+        background:rgba(0,0,0,.72);
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        padding:16px;
+        box-sizing:border-box;
+    `;
+
+    const style = document.createElement("style");
+    style.id = "card4meReceiptStyles";
+
+    style.textContent = `
+        .c4m-receipt-window {
+            background:#fff;
+            color:#17251e;
+            width:100%;
+            max-width:480px;
+            max-height:90vh;
+            overflow-y:auto;
+            border-radius:18px;
+            box-shadow:0 20px 60px rgba(0,0,0,.3);
+            font-family:Arial,sans-serif;
+        }
+
+        .c4m-receipt-header {
+            display:flex;
+            align-items:center;
+            gap:10px;
+            padding:20px;
+            border-bottom:1px solid #e5e7eb;
+            font-size:18px;
+        }
+
+        .c4m-receipt-logo {
+            background:#123d2a;
+            color:#e7c46a;
+            width:38px;
+            height:38px;
+            border-radius:10px;
+            display:grid;
+            place-items:center;
+            font-weight:bold;
+        }
+
+        .c4m-receipt-close {
+            margin-left:auto;
+            border:0;
+            background:#f1f3f2;
+            border-radius:50%;
+            width:36px;
+            height:36px;
+            font-size:25px;
+            cursor:pointer;
+        }
+
+        .c4m-receipt-body {
+            padding:22px;
+        }
+
+        .c4m-receipt-success {
+            text-align:center;
+        }
+
+        .c4m-receipt-check {
+            width:48px;
+            height:48px;
+            border-radius:50%;
+            background:#e8f5ec;
+            color:#168044;
+            display:grid;
+            place-items:center;
+            font-size:27px;
+            margin:0 auto 12px;
+        }
+
+        .c4m-receipt-success h2 {
+            font-size:21px;
+            margin:8px 0;
+        }
+
+        .c4m-receipt-success span {
+            font-weight:bold;
+            font-size:13px;
+        }
+
+        .c4m-receipt-amount {
+            text-align:center;
+            padding:22px 10px;
+            margin:18px 0;
+            background:#f5f7f5;
+            border-radius:12px;
+        }
+
+        .c4m-receipt-amount span {
+            display:block;
+            color:#647067;
+            font-size:13px;
+            margin-bottom:7px;
+        }
+
+        .c4m-receipt-amount strong {
+            font-size:29px;
+            color:#123d2a;
+        }
+
+        .c4m-receipt-row {
+            display:flex;
+            justify-content:space-between;
+            align-items:flex-start;
+            gap:15px;
+            padding:13px 0;
+            border-bottom:1px solid #edf0ed;
+            font-size:13px;
+        }
+
+        .c4m-receipt-row span {
+            color:#68736b;
+            flex:0 0 40%;
+        }
+
+        .c4m-receipt-row strong {
+            text-align:right;
+            overflow-wrap:anywhere;
+            color:#1b2920;
+        }
+
+        .c4m-receipt-thanks {
+            text-align:center;
+            color:#68736b;
+            font-size:13px;
+            line-height:1.6;
+            margin:22px 0 5px;
+        }
+
+        @media(max-width:480px) {
+            .c4m-receipt-body {
+                padding:17px;
+            }
+        }
+    `;
+
+    if (!document.getElementById("card4meReceiptStyles")) {
+        document.head.appendChild(style);
+    }
+
+    document.body.appendChild(overlay);
+
+    function closeReceipt() {
+        overlay.remove();
+        document.removeEventListener("keydown", handleEscape);
+    }
+
+    function handleEscape(event) {
+        if (event.key === "Escape") {
+            closeReceipt();
+        }
+    }
+
+    overlay.querySelector(".c4m-receipt-close")
+        .addEventListener("click", closeReceipt);
+
+    overlay.addEventListener("click", function(event) {
+        if (event.target === overlay) {
+            closeReceipt();
+        }
+    });
+
+    document.addEventListener("keydown", handleEscape);
+}
+
 
 /* =========================================
    TRANSACTION ICON
