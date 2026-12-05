@@ -1,8 +1,5 @@
 "use strict";
 
-const API_BASE =
-    "https://card4me-backend-1.onrender.com";
-
 const form = document.getElementById("aiHelpForm");
 const input = document.getElementById("aiHelpInput");
 const sendButton = document.getElementById("aiHelpSend");
@@ -74,7 +71,8 @@ async function askAI(question) {
             {
                 method: "POST",
                 headers: {
-                    "Content-Type": "application/json"
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${getToken()}`
                 },
                 body: JSON.stringify({
                     question: cleanQuestion,
