@@ -4508,7 +4508,7 @@ async function dataPurchase(event) {
         if (!isConnectionError) {
 
             showCard4MeTransactionResult({
-                status: "error",
+                status: "failed",
                 title: "Data Purchase Failed",
                 message,
                 details: [
