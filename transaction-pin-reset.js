@@ -176,11 +176,11 @@ document.addEventListener(
                         "resetConfirmTransactionPin"
                     )?.value.trim() || "";
 
-                if (!/^\d{6}$/.test(
+                if (!/^\d{4}$/.test(
                     transactionPin
                 )) {
                     showResetMessage(
-                        "Transaction PIN must be exactly 6 digits.",
+                        "Transaction PIN must be exactly 4 digits.",
                         "error"
                     );
                     return;

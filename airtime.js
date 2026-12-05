@@ -192,6 +192,20 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
+        if (typeof window.card4meRequestTransactionPin !== "function") {
+            showAirtimeMessage(
+                "Transaction PIN dialog is unavailable. Please refresh the page.",
+                "error"
+            );
+            return;
+        }
+
+        const transactionPin = await window.card4meRequestTransactionPin();
+
+        if (!transactionPin) {
+            return;
+        }
+
         button.disabled = true;
         button.textContent = "Processing...";
 
@@ -216,7 +230,8 @@ document.addEventListener("DOMContentLoaded", function () {
                     body: JSON.stringify({
                         phone: phone,
                         network: network,
-                        amount: amount
+                        amount: amount,
+                        transactionPin: transactionPin
                     })
                 }
             );

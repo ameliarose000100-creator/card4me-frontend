@@ -91,6 +91,13 @@
                 Personal Information
             </h2>
 
+            <p
+                id="accountProfileError"
+                class="account-alert error"
+                style="display:none;"
+                role="alert"
+            ></p>
+
             <div class="account-details">
 
                 <div class="account-detail">
@@ -266,9 +273,7 @@
             </h2>
 
             <p>
-                Invite friends to CARD4ME and earn ₦5
-                when a referred user makes a qualifying
-                deposit of at least ₦500.
+                Invite friends to CARD4ME and earn ₦10 for each referred person who successfully funds their wallet with at least ₦500. Rewards are paid once per referred person.
             </p>
 
             <div class="account-details">
@@ -369,10 +374,7 @@
             </div>
 
             <p style="margin-top:15px;">
-                Set a 6-digit Transaction PIN for added security
-                on your CARD4ME account. Transaction PIN verification
-                will be connected to supported financial actions as
-                the security system is completed.
+                Your 4-digit Transaction PIN protects your purchases. You must enter it when buying airtime or data. It is not required for wallet funding.
             </p>
 
             <div
@@ -393,10 +395,10 @@
                                 id="transactionPin"
                                 name="transactionPin"
                                 inputmode="numeric"
-                                pattern="[0-9]{6}"
-                                maxlength="6"
+                                pattern="[0-9]{4}"
+                                maxlength="4"
                                 autocomplete="off"
-                                placeholder="Enter 6 digits"
+                                placeholder="Enter 4 digits"
                                 style="padding-right:52px;"
                                 required
                             >
@@ -425,10 +427,10 @@
                                 id="confirmTransactionPin"
                                 name="confirmTransactionPin"
                                 inputmode="numeric"
-                                pattern="[0-9]{6}"
-                                maxlength="6"
+                                pattern="[0-9]{4}"
+                                maxlength="4"
                                 autocomplete="off"
-                                placeholder="Re-enter 6 digits"
+                                placeholder="Re-enter 4 digits"
                                 style="padding-right:52px;"
                                 required
                             >

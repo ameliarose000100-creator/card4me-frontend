@@ -193,6 +193,15 @@ async function loadAccountInformation() {
             "Account profile error:",
             error
         );
+
+        const profileError =
+            document.getElementById("accountProfileError");
+
+        if (profileError) {
+            profileError.textContent =
+                error.message || "Unable to load your account information. Please refresh and try again.";
+            profileError.style.display = "block";
+        }
     }
 }
 
@@ -1166,10 +1175,10 @@ function setupTransactionPin() {
                     "confirmTransactionPin"
                 )?.value.trim() || "";
 
-            if (!/^\d{6}$/.test(transactionPin)) {
+            if (!/^\d{4}$/.test(transactionPin)) {
                 showAccountAlert(
                     message,
-                    "Transaction PIN must be exactly 6 digits.",
+                    "Transaction PIN must be exactly 4 digits.",
                     "error"
                 );
                 return;

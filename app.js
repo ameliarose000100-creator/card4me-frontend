@@ -2994,6 +2994,27 @@ async function purchaseService(
     );
 
 
+    const requiresTransactionPin = [
+        "/api/airtime/purchase",
+        "/api/data/purchase"
+    ].includes(endpoint);
+
+    let requestPayload = payload;
+
+    if (requiresTransactionPin) {
+        if (typeof window.card4meRequestTransactionPin !== "function") {
+            throw new Error("Transaction PIN dialog is unavailable. Please refresh the page.");
+        }
+
+        const transactionPin = await window.card4meRequestTransactionPin();
+
+        if (!transactionPin) {
+            return false;
+        }
+
+        requestPayload = { ...payload, transactionPin };
+    }
+
     const result =
         await apiRequest(
             endpoint,
@@ -3006,7 +3027,7 @@ async function purchaseService(
                 },
 
                 body: JSON.stringify(
-                    payload
+                    requestPayload
                 )
             }
         );
@@ -3202,6 +3223,10 @@ async function airtimePurchase(
                 }
             );
 
+
+        if (!result) {
+            return false;
+        }
 
         /*
          * Backend-confirmed pending transaction.
@@ -4351,6 +4376,17 @@ async function dataPurchase(event) {
         return;
     }
 
+    if (typeof window.card4meRequestTransactionPin !== "function") {
+        alert("Transaction PIN dialog is unavailable. Please refresh the page.");
+        return;
+    }
+
+    const transactionPin = await window.card4meRequestTransactionPin();
+
+    if (!transactionPin) {
+        return;
+    }
+
     /*
      * Show Processing immediately while the backend
      * contacts the provider and confirms the purchase.
@@ -4381,7 +4417,8 @@ async function dataPurchase(event) {
                 body: JSON.stringify({
                     phone,
                     network,
-                    planId: String(planId)
+                    planId: String(planId),
+                    transactionPin
                 })
             }
         );
@@ -4601,6 +4638,119 @@ window.showTransaction131Copyable = async function() {
 
 
 
+
+/* =====================================================
+   CARD4ME FOUR-DIGIT TRANSACTION PIN DIALOG
+===================================================== */
+
+window.card4meRequestTransactionPin = function () {
+    return new Promise((resolve) => {
+        const overlay = document.createElement("div");
+
+        overlay.style.cssText = `
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.72);
+        `;
+
+        const panel = document.createElement("div");
+        panel.style.cssText = `
+            width: 100%;
+            max-width: 360px;
+            padding: 25px;
+            border-radius: 16px;
+            background: #fff;
+            color: #17221d;
+            box-shadow: 0 15px 50px rgba(0,0,0,.3);
+        `;
+
+        panel.innerHTML = `
+            <h3 style="margin:0 0 8px;">Confirm Transaction PIN</h3>
+            <p style="margin:0 0 18px;color:#65716a;">
+                Enter your four-digit PIN to authorize this purchase.
+            </p>
+            <input
+                id="card4mePurchasePin"
+                type="password"
+                inputmode="numeric"
+                pattern="[0-9]{4}"
+                maxlength="4"
+                autocomplete="off"
+                placeholder="Enter 4-digit PIN"
+                aria-label="Four-digit Transaction PIN"
+                style="box-sizing:border-box;width:100%;padding:14px;
+                border:1px solid #cbd5ce;border-radius:9px;
+                font-size:22px;letter-spacing:8px;text-align:center;"
+            >
+            <p id="card4mePinError"
+               style="min-height:18px;color:#c62828;font-size:13px;"></p>
+            <div style="display:flex;gap:10px;">
+                <button type="button" id="card4mePinCancel"
+                    style="flex:1;padding:12px;border:1px solid #ccd4ce;
+                    border-radius:9px;background:#fff;">
+                    Cancel
+                </button>
+                <button type="button" id="card4mePinConfirm"
+                    style="flex:1;padding:12px;border:0;border-radius:9px;
+                    background:#174b35;color:#fff;">
+                    Confirm
+                </button>
+            </div>
+        `;
+
+        overlay.appendChild(panel);
+        document.body.appendChild(overlay);
+
+        const input = panel.querySelector("#card4mePurchasePin");
+        const error = panel.querySelector("#card4mePinError");
+        const confirm = panel.querySelector("#card4mePinConfirm");
+
+        let finished = false;
+
+        function finish(value) {
+            if (finished) return;
+            finished = true;
+            overlay.remove();
+            resolve(value);
+        }
+
+        input.addEventListener("input", () => {
+            input.value = input.value.replace(/\D/g, "").slice(0, 4);
+            error.textContent = "";
+        });
+
+        confirm.addEventListener("click", () => {
+            const pin = input.value.trim();
+
+            if (!/^\d{4}$/.test(pin)) {
+                error.textContent = "Enter exactly four digits.";
+                input.focus();
+                return;
+            }
+
+            finish(pin);
+        });
+
+        panel.querySelector("#card4mePinCancel")
+            .addEventListener("click", () => finish(null));
+
+        input.addEventListener("keydown", (event) => {
+            if (event.key === "Enter") confirm.click();
+            if (event.key === "Escape") finish(null);
+        });
+
+        overlay.addEventListener("click", (event) => {
+            if (event.target === overlay) finish(null);
+        });
+
+        input.focus();
+    });
+};
 
 /* =====================================================
    CARD4ME NOTIFICATION CENTER
