@@ -4498,6 +4498,34 @@ async function dataPurchase(event) {
             error
         );
 
+        const message =
+            error?.message ||
+            "Data purchase failed.";
+
+        const isConnectionError =
+            message.includes("Unable to connect to CARD4ME");
+
+        if (!isConnectionError) {
+
+            showCard4MeTransactionResult({
+                status: "error",
+                title: "Data Purchase Failed",
+                message,
+                details: [
+                    {
+                        label: "Network",
+                        value: network
+                    },
+                    {
+                        label: "Phone",
+                        value: maskCard4MePhone(phone)
+                    }
+                ]
+            });
+
+            return;
+        }
+
         showCard4MeTransactionResult({
             status: "pending",
             title: "Check Transaction Status",

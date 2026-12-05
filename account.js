@@ -636,6 +636,7 @@ function setupChangePassword() {
         "click",
         () => {
             panel.style.display = "none";
+            openButton.style.display = "inline-flex";
             form.reset();
 
             if (message) {
@@ -847,6 +848,19 @@ async function loadTransactionPinStatus() {
             statusElement.textContent =
                 "Not configured";
 
+            const setButton =
+                document.getElementById("setTransactionPinButton");
+
+            const panel = document.getElementById("transactionPinPanel");
+
+            if (panel) {
+                panel.style.display = "none";
+            }
+
+            if (setButton) {
+                setButton.style.display = "inline-flex";
+            }
+
             if (actions) {
                 actions.style.display = "flex";
             }
@@ -991,6 +1005,7 @@ function setupForgotTransactionPin() {
         "click",
         () => {
             panel.style.display = "none";
+            openButton.style.display = "inline-flex";
             form.reset();
 
             if (message) {
@@ -1133,6 +1148,7 @@ function setupTransactionPin() {
         "click",
         () => {
             panel.style.display = "block";
+            openButton.style.display = "none";
             form.reset();
 
             if (message) {
@@ -1151,6 +1167,7 @@ function setupTransactionPin() {
         "click",
         () => {
             panel.style.display = "none";
+            openButton.style.display = "inline-flex";
             form.reset();
 
             if (message) {
