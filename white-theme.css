@@ -1553,3 +1553,387 @@ body:has(.payment-status-page) {
     color: #087d55 !important;
 }
 
+
+/* =====================================================
+   FINAL WHITE THEME FIX — HEADER, DASHBOARD,
+   WALLET AND TRANSACTIONS
+===================================================== */
+
+/* Shared navigation */
+.site-header,
+.nav {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #202a32 !important;
+    border-color: #e5e9ec !important;
+    box-shadow: 0 2px 12px rgba(20,35,45,.05) !important;
+}
+
+.site-header .logo,
+.nav .logo,
+.site-header .logo > span:not(.logo-mark),
+.nav .logo > span:not(.logo-mark) {
+    color: #202a32 !important;
+}
+
+.site-header .nav-links,
+.nav .nav-links {
+    background: #ffffff !important;
+    border-color: #e5e9ec !important;
+}
+
+.site-header .nav-links a,
+.nav .nav-links a {
+    color: #34434d !important;
+}
+
+.site-header .menu,
+.site-header .menu-btn,
+.nav .menu,
+.nav .menu-btn {
+    background: #ffffff !important;
+    color: #202a32 !important;
+    border-color: #dce3e7 !important;
+}
+
+/* Dashboard balance */
+.dashboard-page .balance-card {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #202a32 !important;
+    border: 1px solid #e1e7eb !important;
+    box-shadow: 0 8px 24px rgba(25,40,50,.06) !important;
+}
+
+.dashboard-page .balance-card::before,
+.dashboard-page .balance-card::after {
+    display: none !important;
+}
+
+.dashboard-page .balance-card span,
+.dashboard-page .balance-card p {
+    color: #687780 !important;
+}
+
+.dashboard-page .balance-card strong,
+.dashboard-page .balance-card h2 {
+    color: #202a32 !important;
+}
+
+/* Dashboard recent transactions */
+.dashboard-page .recent-transaction,
+.dashboard-page .recent-transaction .section-heading {
+    background: #ffffff !important;
+    color: #202a32 !important;
+}
+
+.dashboard-page .recent-transaction h2,
+.dashboard-page .recent-transaction .section-heading h2 {
+    color: #202a32 !important;
+}
+
+.dashboard-page .recent-transaction a,
+.dashboard-page .section-heading a {
+    color: #087d55 !important;
+}
+
+.dashboard-page #emptyTransactions,
+.dashboard-page #transactionsLoading {
+    background: #ffffff !important;
+    color: #687780 !important;
+}
+
+/* Wallet page */
+.wallet-page .wallet-heading h1 {
+    color: #202a32 !important;
+}
+
+.wallet-page .wallet-heading p {
+    color: #687780 !important;
+}
+
+.wallet-page .wallet-box,
+.wallet-page .wallet-section {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #202a32 !important;
+    border: 1px solid #e1e7eb !important;
+    box-shadow: 0 8px 24px rgba(25,40,50,.06) !important;
+}
+
+.wallet-page .wallet-balance-box span {
+    color: #687780 !important;
+}
+
+.wallet-page .wallet-balance-box strong {
+    color: #202a32 !important;
+}
+
+.wallet-page .wallet-section-heading h2,
+.wallet-page .virtual-account-box h2 {
+    color: #202a32 !important;
+}
+
+.wallet-page .wallet-section-heading p,
+.wallet-page #virtualAccountContent {
+    color: #687780 !important;
+}
+
+.wallet-page .wallet-section input {
+    background: #ffffff !important;
+    color: #202a32 !important;
+    border-color: #d5dde2 !important;
+}
+
+/* Transaction page */
+.transactions-page {
+    background: #ffffff !important;
+    color: #202a32 !important;
+}
+
+.transactions-page .balance-card,
+.transactions-page .recent-transactions {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #202a32 !important;
+    border: 1px solid #e1e7eb !important;
+    box-shadow: 0 8px 24px rgba(25,40,50,.06) !important;
+}
+
+.transactions-page .balance-card::before,
+.transactions-page .balance-card::after {
+    display: none !important;
+}
+
+.transactions-page .balance-card p,
+.transactions-page .balance-card span {
+    color: #687780 !important;
+}
+
+.transactions-page .balance-card h2,
+.transactions-page .balance-card strong {
+    color: #202a32 !important;
+}
+
+.transactions-page .balance-card .currency {
+    color: #087d55 !important;
+}
+
+.transactions-page .recent-transactions h2,
+.transactions-page .section-heading h2 {
+    color: #202a32 !important;
+}
+
+.transactions-page .section-heading a {
+    color: #087d55 !important;
+}
+
+.transactions-page .transaction-item,
+.transactions-page .transaction-row {
+    background: #ffffff !important;
+    color: #202a32 !important;
+    border-color: #e1e7eb !important;
+}
+
+.transactions-page .transaction-item strong,
+.transactions-page .transaction-row strong {
+    color: #202a32 !important;
+}
+
+.transactions-page .transaction-item small,
+.transactions-page .transaction-row small {
+    color: #687780 !important;
+}
+
+
+/* =====================================================
+   FINAL WHITE THEME FIX — HEADER, DASHBOARD,
+   WALLET AND TRANSACTIONS
+===================================================== */
+
+/* Shared navigation */
+.site-header,
+.nav {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #202a32 !important;
+    border-color: #e5e9ec !important;
+    box-shadow: 0 2px 12px rgba(20,35,45,.05) !important;
+}
+
+.site-header .logo,
+.nav .logo,
+.site-header .logo > span:not(.logo-mark),
+.nav .logo > span:not(.logo-mark) {
+    color: #202a32 !important;
+}
+
+.site-header .nav-links,
+.nav .nav-links {
+    background: #ffffff !important;
+    border-color: #e5e9ec !important;
+}
+
+.site-header .nav-links a,
+.nav .nav-links a {
+    color: #34434d !important;
+}
+
+.site-header .menu,
+.site-header .menu-btn,
+.nav .menu,
+.nav .menu-btn {
+    background: #ffffff !important;
+    color: #202a32 !important;
+    border-color: #dce3e7 !important;
+}
+
+/* Dashboard balance */
+.dashboard-page .balance-card {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #202a32 !important;
+    border: 1px solid #e1e7eb !important;
+    box-shadow: 0 8px 24px rgba(25,40,50,.06) !important;
+}
+
+.dashboard-page .balance-card::before,
+.dashboard-page .balance-card::after {
+    display: none !important;
+}
+
+.dashboard-page .balance-card span,
+.dashboard-page .balance-card p {
+    color: #687780 !important;
+}
+
+.dashboard-page .balance-card strong,
+.dashboard-page .balance-card h2 {
+    color: #202a32 !important;
+}
+
+/* Dashboard recent transactions */
+.dashboard-page .recent-transaction,
+.dashboard-page .recent-transaction .section-heading {
+    background: #ffffff !important;
+    color: #202a32 !important;
+}
+
+.dashboard-page .recent-transaction h2,
+.dashboard-page .recent-transaction .section-heading h2 {
+    color: #202a32 !important;
+}
+
+.dashboard-page .recent-transaction a,
+.dashboard-page .section-heading a {
+    color: #087d55 !important;
+}
+
+.dashboard-page #emptyTransactions,
+.dashboard-page #transactionsLoading {
+    background: #ffffff !important;
+    color: #687780 !important;
+}
+
+/* Wallet page */
+.wallet-page .wallet-heading h1 {
+    color: #202a32 !important;
+}
+
+.wallet-page .wallet-heading p {
+    color: #687780 !important;
+}
+
+.wallet-page .wallet-box,
+.wallet-page .wallet-section {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #202a32 !important;
+    border: 1px solid #e1e7eb !important;
+    box-shadow: 0 8px 24px rgba(25,40,50,.06) !important;
+}
+
+.wallet-page .wallet-balance-box span {
+    color: #687780 !important;
+}
+
+.wallet-page .wallet-balance-box strong {
+    color: #202a32 !important;
+}
+
+.wallet-page .wallet-section-heading h2,
+.wallet-page .virtual-account-box h2 {
+    color: #202a32 !important;
+}
+
+.wallet-page .wallet-section-heading p,
+.wallet-page #virtualAccountContent {
+    color: #687780 !important;
+}
+
+.wallet-page .wallet-section input {
+    background: #ffffff !important;
+    color: #202a32 !important;
+    border-color: #d5dde2 !important;
+}
+
+/* Transaction page */
+.transactions-page {
+    background: #ffffff !important;
+    color: #202a32 !important;
+}
+
+.transactions-page .balance-card,
+.transactions-page .recent-transactions {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #202a32 !important;
+    border: 1px solid #e1e7eb !important;
+    box-shadow: 0 8px 24px rgba(25,40,50,.06) !important;
+}
+
+.transactions-page .balance-card::before,
+.transactions-page .balance-card::after {
+    display: none !important;
+}
+
+.transactions-page .balance-card p,
+.transactions-page .balance-card span {
+    color: #687780 !important;
+}
+
+.transactions-page .balance-card h2,
+.transactions-page .balance-card strong {
+    color: #202a32 !important;
+}
+
+.transactions-page .balance-card .currency {
+    color: #087d55 !important;
+}
+
+.transactions-page .recent-transactions h2,
+.transactions-page .section-heading h2 {
+    color: #202a32 !important;
+}
+
+.transactions-page .section-heading a {
+    color: #087d55 !important;
+}
+
+.transactions-page .transaction-item,
+.transactions-page .transaction-row {
+    background: #ffffff !important;
+    color: #202a32 !important;
+    border-color: #e1e7eb !important;
+}
+
+.transactions-page .transaction-item strong,
+.transactions-page .transaction-row strong {
+    color: #202a32 !important;
+}
+
+.transactions-page .transaction-item small,
+.transactions-page .transaction-row small {
+    color: #687780 !important;
+}
+
