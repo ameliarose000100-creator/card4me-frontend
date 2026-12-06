@@ -1,0 +1,1555 @@
+/* =====================================================
+   CARD4ME — GLOBAL WHITE THEME
+   Appearance only; preserve existing functionality
+===================================================== */
+
+html,
+body {
+    background: #ffffff !important;
+    color: #202a32 !important;
+}
+
+body::before {
+    display: none !important;
+}
+
+main {
+    background: #ffffff !important;
+}
+
+header,
+.site-header {
+    background: #ffffff !important;
+    border-bottom: 1px solid #e5e9ec !important;
+    box-shadow: 0 2px 12px rgba(20, 35, 45, 0.05) !important;
+}
+
+.logo,
+.logo > span:not(.logo-mark) {
+    color: #202a32 !important;
+}
+
+.logo > span:last-child {
+    color: #10a875 !important;
+}
+
+.nav-links a {
+    color: #46545e !important;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    background: #edf8f3 !important;
+    color: #087d55 !important;
+}
+
+.menu {
+    background: #ffffff !important;
+    color: #202a32 !important;
+    border-color: #dce3e7 !important;
+}
+
+.nav-links {
+    background: #ffffff !important;
+    border-color: #e5e9ec !important;
+}
+
+.secondary-btn,
+.login-btn {
+    background: #ffffff !important;
+    color: #26343d !important;
+    border-color: #dce3e7 !important;
+}
+
+input,
+select,
+textarea {
+    background: #ffffff !important;
+    color: #202a32 !important;
+    border-color: #d5dde2 !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #84919a !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    background: #ffffff !important;
+}
+
+label {
+    color: #34434d !important;
+}
+
+.card {
+    background: #ffffff !important;
+    color: #202a32 !important;
+    border-color: #e1e7eb !important;
+    box-shadow: 0 8px 24px rgba(25, 40, 50, 0.06) !important;
+}
+
+/* =====================================================
+   DASHBOARD — WHITE THEME
+===================================================== */
+
+.dashboard-page {
+    background: #ffffff !important;
+    color: #202a32 !important;
+}
+
+.dashboard-header h1,
+.quick-services h2,
+.recent-transactions-header h2,
+.transaction-main h3,
+.transaction-side strong {
+    color: #202a32 !important;
+}
+
+.dashboard-header p,
+.transaction-main p,
+.transaction-main small,
+.recent-transactions-header a {
+    color: #687780 !important;
+}
+
+.dashboard-balance,
+.quick-services .service-card,
+.transaction-item,
+#emptyTransactions,
+#transactionsLoading,
+.dashboard-page .security-notice {
+    background: #ffffff !important;
+    border: 1px solid #e1e7eb !important;
+    box-shadow: 0 8px 24px rgba(25, 40, 50, 0.06) !important;
+}
+
+.dashboard-balance::before,
+.dashboard-balance::after {
+    display: none !important;
+}
+
+.dashboard-balance-label,
+.dashboard-balance-amount,
+.quick-services .service-card h3 {
+    color: #202a32 !important;
+}
+
+.quick-services .service-card p {
+    color: #687780 !important;
+}
+
+.quick-services .service-card a,
+.dashboard-header small {
+    color: #087d55 !important;
+}
+
+.quick-services .service-icon {
+    background: #edf8f3 !important;
+    border-color: #ccebdd !important;
+    color: #087d55 !important;
+}
+
+.transaction-item:hover,
+.quick-services .service-card:hover {
+    background: #f8fbf9 !important;
+}
+
+.dashboard-page .security-notice strong {
+    color: #34434d !important;
+}
+
+.dashboard-page .security-notice p {
+    color: #687780 !important;
+}
+
+#transactionsError {
+    background: #fff7f7 !important;
+    border-color: #f0d5d7 !important;
+    color: #a9444c !important;
+}
+
+
+/* =====================================================
+   TRANSACTION PAGE — WHITE THEME
+===================================================== */
+
+.transaction-page {
+    background: #ffffff !important;
+    color: #202a32 !important;
+}
+
+.transaction-header h1,
+.transaction-card-header h2,
+.transaction-info strong,
+.transaction-amount {
+    color: #202a32 !important;
+}
+
+.transaction-header p,
+.transaction-card-header span,
+.transaction-info span {
+    color: #687780 !important;
+}
+
+.transaction-header small {
+    color: #087d55 !important;
+}
+
+.transaction-balance,
+.transaction-card {
+    background: #ffffff !important;
+    border: 1px solid #e1e7eb !important;
+    box-shadow: 0 8px 24px rgba(25, 40, 50, 0.06) !important;
+}
+
+.transaction-balance-label {
+    color: #687780 !important;
+}
+
+.transaction-balance-amount {
+    color: #202a32 !important;
+}
+
+.transaction-card-header {
+    border-bottom-color: #e5e9ec !important;
+}
+
+.transaction-card .transaction-item {
+    background: #ffffff !important;
+    border-bottom-color: #e5e9ec !important;
+}
+
+.transaction-card .transaction-item:hover {
+    background: #f8fbf9 !important;
+}
+
+.transaction-icon {
+    background: #edf8f3 !important;
+    border-color: #ccebdd !important;
+    color: #087d55 !important;
+}
+
+
+/* =====================================================
+   WALLET PAGE — WHITE THEME
+===================================================== */
+
+.wallet-page {
+    background: #ffffff !important;
+    color: #202a32 !important;
+}
+
+.wallet-header h1,
+.wallet-card h2,
+#virtualAccountDetails h3,
+.virtual-account-row strong,
+#walletBalance {
+    color: #202a32 !important;
+}
+
+.wallet-header p,
+.wallet-card > p,
+.wallet-balance-label,
+.virtual-account-row span {
+    color: #687780 !important;
+}
+
+.wallet-header small {
+    color: #087d55 !important;
+}
+
+.wallet-balance,
+.wallet-card,
+#virtualAccountDetails,
+.virtual-account-row,
+.wallet-page .security-notice {
+    background: #ffffff !important;
+    border: 1px solid #e1e7eb !important;
+    box-shadow: 0 8px 24px rgba(25, 40, 50, 0.06) !important;
+}
+
+.wallet-balance::before {
+    display: none !important;
+}
+
+#fundWalletForm label,
+.wallet-page .security-notice strong {
+    color: #34434d !important;
+}
+
+#fundWalletForm input {
+    background: #ffffff !important;
+    color: #202a32 !important;
+    border-color: #d5dde2 !important;
+}
+
+#fundWalletForm input::placeholder {
+    color: #84919a !important;
+}
+
+.wallet-page .security-notice p {
+    color: #687780 !important;
+}
+
+
+/* =====================================================
+   AIRTIME / DATA / SERVICE PAGES — WHITE THEME
+===================================================== */
+
+.service-page {
+    background: #ffffff !important;
+    color: #202a32 !important;
+}
+
+.service-header h1 {
+    color: #202a32 !important;
+}
+
+.service-header p {
+    color: #687780 !important;
+}
+
+.service-header small {
+    color: #087d55 !important;
+}
+
+.service-form-card,
+.plan-option,
+.service-info {
+    background: #ffffff !important;
+    border: 1px solid #e1e7eb !important;
+    box-shadow: 0 8px 24px rgba(25, 40, 50, 0.05) !important;
+}
+
+.service-form label,
+.service-info strong {
+    color: #34434d !important;
+}
+
+.service-form input,
+.service-form select {
+    background: #ffffff !important;
+    color: #202a32 !important;
+    border-color: #d5dde2 !important;
+}
+
+.service-form input::placeholder {
+    color: #84919a !important;
+}
+
+.service-form select option {
+    background: #ffffff !important;
+    color: #202a32 !important;
+}
+
+.plan-option {
+    color: #34434d !important;
+}
+
+.plan-option strong {
+    color: #202a32 !important;
+}
+
+.plan-option span,
+.service-info p {
+    color: #687780 !important;
+}
+
+.plan-option:hover {
+    background: #f8fbf9 !important;
+}
+
+.plan-option.active,
+.plan-option.selected {
+    background: #edf8f3 !important;
+    border-color: #18b98b !important;
+    color: #087d55 !important;
+}
+
+.plan-option.active strong,
+.plan-option.selected strong {
+    color: #087d55 !important;
+}
+
+.service-success {
+    background: #effaf5 !important;
+    border-color: #c6ead9 !important;
+    color: #087d55 !important;
+}
+
+.service-error {
+    background: #fff5f5 !important;
+    border-color: #f0d5d7 !important;
+    color: #a9444c !important;
+}
+
+
+/* =====================================================
+   AGENT EARNINGS DASHBOARD — WHITE THEME
+===================================================== */
+
+.agent-dashboard {
+    background: #ffffff !important;
+    color: #202a32 !important;
+}
+
+.agent-heading h1,
+.agent-heading p,
+.agent-sales-section h2,
+.agent-sales-section > p {
+    color: #202a32 !important;
+}
+
+.agent-heading small {
+    color: #087d55 !important;
+}
+
+.agent-dashboard .account-card,
+.agent-dashboard .earnings-total,
+.agent-dashboard .earning-card,
+.agent-dashboard .agent-sales-section {
+    background: #ffffff !important;
+    color: #202a32 !important;
+    border: 1px solid #e1e7eb !important;
+    box-shadow: 0 8px 24px rgba(25, 40, 50, 0.06) !important;
+}
+
+.agent-dashboard .earnings-total span,
+.agent-dashboard .earning-card span {
+    color: #687780 !important;
+}
+
+.agent-dashboard .earnings-total strong,
+.agent-dashboard .earning-card strong {
+    color: #202a32 !important;
+}
+
+.agent-dashboard .earnings-total small,
+.agent-dashboard .earning-card small {
+    color: #687780 !important;
+}
+
+.agent-dashboard .agent-sale,
+.agent-dashboard .agent-message {
+    background: #f8fbf9 !important;
+    border: 1px solid #e1e7eb !important;
+    color: #34434d !important;
+}
+
+.agent-dashboard .agent-sale-info strong {
+    color: #202a32 !important;
+}
+
+.agent-dashboard .agent-sale-info small,
+.agent-dashboard .agent-sale-profit small {
+    color: #687780 !important;
+}
+
+.agent-dashboard .agent-sale-profit strong {
+    color: #087d55 !important;
+}
+
+
+/* =====================================================
+   OWNER PANEL — COMPLETE WHITE THEME
+===================================================== */
+
+.owner-page {
+    background: #ffffff !important;
+    color: #202a32 !important;
+}
+
+.owner-page > .owner-header {
+    background: #ffffff !important;
+    border: 1px solid #e1e7eb !important;
+    box-shadow: 0 8px 24px rgba(25,40,50,.06) !important;
+}
+
+.owner-page > .owner-header h1 {
+    color: #202a32 !important;
+}
+
+.owner-page > .owner-header p {
+    color: #687780 !important;
+}
+
+.owner-badge {
+    background: #edf8f3 !important;
+    color: #087d55 !important;
+}
+
+.earnings-card,
+.owner-section,
+.breakdown-card,
+.owner-user-card {
+    background: #ffffff !important;
+    color: #202a32 !important;
+    border: 1px solid #e1e7eb !important;
+    box-shadow: 0 8px 24px rgba(25,40,50,.05) !important;
+}
+
+.earnings-card p,
+.breakdown-card p,
+.owner-section-header p,
+.owner-user-identity p,
+.owner-user-details span,
+.owner-pagination-info {
+    color: #687780 !important;
+}
+
+.earnings-card h2,
+.owner-section h2,
+.breakdown-card h3,
+.owner-user-identity h3,
+.owner-user-details strong,
+.earnings-table td {
+    color: #202a32 !important;
+}
+
+.earnings-table th {
+    color: #52616b !important;
+}
+
+.earnings-table th,
+.earnings-table td,
+.owner-user-details {
+    border-color: #e5e9ec !important;
+}
+
+#amount,
+#bank_code,
+#account_number,
+#newsTitle,
+#newsSummary,
+#newsCoverImage,
+#newsContent,
+#newsCategory,
+.owner-users-toolbar input,
+#accountName {
+    background: #ffffff !important;
+    color: #202a32 !important;
+    border-color: #d5dde2 !important;
+}
+
+#amount::placeholder,
+#account_number::placeholder,
+#newsTitle::placeholder,
+#newsSummary::placeholder,
+#newsCoverImage::placeholder,
+#newsContent::placeholder,
+.owner-users-toolbar input::placeholder {
+    color: #84919a !important;
+}
+
+.owner-user-avatar {
+    background: #edf8f3 !important;
+    border-color: #ccebdd !important;
+    color: #087d55 !important;
+}
+
+.owner-user-card:hover {
+    border-color: #b8dfcd !important;
+}
+
+#accountName {
+    color: #34434d !important;
+}
+
+
+/* =====================================================
+   COMMUNITY PAGE — WHITE THEME
+===================================================== */
+
+.community-page {
+    background: #ffffff !important;
+    color: #202a32 !important;
+}
+
+.community-hero h1,
+.chat-header h2,
+.channel-name,
+.message-name {
+    color: #202a32 !important;
+}
+
+.community-hero p,
+.community-section-title,
+.channel-description,
+.chat-header p,
+.message-time,
+.empty-community,
+.community-status {
+    color: #687780 !important;
+}
+
+.community-card {
+    background: #ffffff !important;
+    border: 1px solid #e1e7eb !important;
+    box-shadow: 0 8px 24px rgba(25,40,50,.05) !important;
+}
+
+.channel-button {
+    color: #34434d !important;
+}
+
+.channel-button:hover,
+.channel-button.active {
+    background: #edf8f3 !important;
+}
+
+.channel-button.active {
+    border-color: #ccebdd !important;
+}
+
+.chat-header,
+.message-form {
+    border-color: #e5e9ec !important;
+}
+
+.message-body {
+    background: #f1f5f3 !important;
+    color: #26343d !important;
+}
+
+.message-input {
+    background: #ffffff !important;
+    color: #202a32 !important;
+    border-color: #d5dde2 !important;
+}
+
+.message-input::placeholder {
+    color: #84919a !important;
+}
+
+
+/* =====================================================
+   NEWS PAGE — WHITE THEME
+===================================================== */
+
+.news-page {
+    background: #ffffff !important;
+    color: #202a32 !important;
+}
+
+.news-hero,
+.news-card {
+    background: #ffffff !important;
+    border: 1px solid #e1e7eb !important;
+    box-shadow: 0 8px 24px rgba(25,40,50,.05) !important;
+}
+
+.news-hero h1,
+.news-card h2 {
+    color: #202a32 !important;
+}
+
+.news-hero p,
+.news-status,
+.news-summary,
+.news-meta,
+.news-empty {
+    color: #687780 !important;
+}
+
+.news-kicker {
+    color: #087d55 !important;
+}
+
+.news-cover-placeholder {
+    background: #edf8f3 !important;
+    color: #087d55 !important;
+}
+
+.news-category {
+    background: #edf8f3 !important;
+    color: #087d55 !important;
+}
+
+.news-empty {
+    border-color: #d5dde2 !important;
+}
+
+
+/* =====================================================
+   NEWS ARTICLE — WHITE THEME
+===================================================== */
+
+.news-article-page {
+    background: #ffffff !important;
+    color: #202a32 !important;
+}
+
+.news-back,
+.news-article-error a {
+    color: #087d55 !important;
+}
+
+.news-article {
+    background: #ffffff !important;
+    border: 1px solid #e1e7eb !important;
+    box-shadow: 0 8px 24px rgba(25,40,50,.05) !important;
+}
+
+.news-article-cover-placeholder {
+    background: #edf8f3 !important;
+    color: #087d55 !important;
+}
+
+.news-article-category {
+    background: #edf8f3 !important;
+    color: #087d55 !important;
+}
+
+.news-article-title,
+.news-article-error strong {
+    color: #202a32 !important;
+}
+
+.news-article-meta,
+.news-article-summary,
+.news-article-loading,
+.news-article-error {
+    color: #687780 !important;
+}
+
+.news-article-summary {
+    border-bottom-color: #e5e9ec !important;
+}
+
+.news-article-content {
+    color: #34434d !important;
+}
+
+
+/* =====================================================
+   REFERRAL PAGE — WHITE THEME
+===================================================== */
+
+.referral-page {
+    background: #ffffff !important;
+    color: #202a32 !important;
+}
+
+.referral-hero,
+.referral-stat,
+.referral-card {
+    background: #ffffff !important;
+    border: 1px solid #e1e7eb !important;
+    box-shadow: 0 8px 24px rgba(25,40,50,.05) !important;
+}
+
+.referral-hero h1,
+.referral-card h2,
+.referral-stat-value {
+    color: #202a32 !important;
+}
+
+.referral-hero p,
+.referral-stat-label,
+.referral-card-description,
+.referral-rules,
+.referral-status {
+    color: #687780 !important;
+}
+
+.referral-kicker,
+.referral-back {
+    color: #087d55 !important;
+}
+
+.referral-link-input {
+    background: #ffffff !important;
+    color: #202a32 !important;
+    border-color: #d5dde2 !important;
+}
+
+.referral-link-input::placeholder {
+    color: #84919a !important;
+}
+
+.referral-button {
+    background: #edf8f3 !important;
+    border-color: #ccebdd !important;
+    color: #087d55 !important;
+}
+
+.referral-button:hover {
+    background: #dff3e9 !important;
+}
+
+.referral-code {
+    background: #edf8f3 !important;
+    color: #087d55 !important;
+}
+
+
+/* =====================================================
+   TRANSACTION PIN RESET — WHITE THEME
+===================================================== */
+
+.pin-reset-page {
+    background: #ffffff !important;
+    color: #202a32 !important;
+}
+
+.pin-reset-card {
+    background: #ffffff !important;
+    color: #202a32 !important;
+    border: 1px solid #e1e7eb !important;
+    box-shadow: 0 12px 35px rgba(25,40,50,.08) !important;
+}
+
+.pin-reset-logo h1,
+.pin-reset-card h2 {
+    color: #202a32 !important;
+}
+
+.pin-reset-logo p,
+.pin-reset-card > p {
+    color: #687780 !important;
+}
+
+.pin-reset-card label {
+    color: #34434d !important;
+}
+
+.pin-reset-card input {
+    background: #ffffff !important;
+    color: #202a32 !important;
+    border-color: #d5dde2 !important;
+}
+
+.pin-reset-card input::placeholder {
+    color: #84919a !important;
+}
+
+.pin-reset-toggle {
+    color: #087d55 !important;
+}
+
+.pin-reset-message.success {
+    background: #effaf5 !important;
+    color: #087d55 !important;
+}
+
+.pin-reset-message.error {
+    background: #fff5f5 !important;
+    color: #a9444c !important;
+}
+
+
+/* =====================================================
+   LOGIN PAGE — WHITE THEME
+===================================================== */
+
+body:has(#loginForm),
+body:has(#loginForm) main {
+    background: #ffffff !important;
+    color: #202a32 !important;
+}
+
+body:has(#loginForm) main h1,
+body:has(#loginForm) main p,
+body:has(#loginForm) main small {
+    color: #202a32 !important;
+}
+
+body:has(#loginForm) .wallet-box {
+    background: #ffffff !important;
+    color: #202a32 !important;
+    border: 1px solid #e1e7eb !important;
+    box-shadow: 0 8px 24px rgba(25,40,50,.06) !important;
+}
+
+body:has(#loginForm) label {
+    color: #34434d !important;
+}
+
+body:has(#loginForm) input {
+    background: #ffffff !important;
+    color: #202a32 !important;
+    border-color: #d5dde2 !important;
+}
+
+body:has(#loginForm) input::placeholder {
+    color: #84919a !important;
+}
+
+.password-toggle {
+    color: #087d55 !important;
+}
+
+.reset-login-link {
+    color: #087d55 !important;
+}
+
+
+/* =====================================================
+   REGISTER PAGE — WHITE THEME
+===================================================== */
+
+.auth-page {
+    background: #ffffff !important;
+    color: #202a32 !important;
+}
+
+.auth-card {
+    background: #ffffff !important;
+    color: #202a32 !important;
+    border: 1px solid #e1e7eb !important;
+    box-shadow: 0 10px 30px rgba(25,40,50,.07) !important;
+}
+
+.auth-card h1,
+.auth-card h2 {
+    color: #202a32 !important;
+}
+
+.auth-card p,
+.auth-subtitle {
+    color: #687780 !important;
+}
+
+.auth-card label {
+    color: #34434d !important;
+}
+
+.auth-card input,
+.auth-card select,
+.auth-card textarea {
+    background: #ffffff !important;
+    color: #202a32 !important;
+    border-color: #d5dde2 !important;
+}
+
+.auth-card input::placeholder,
+.auth-card textarea::placeholder {
+    color: #84919a !important;
+}
+
+.auth-card .password-toggle {
+    color: #087d55 !important;
+}
+
+.reset-login-link {
+    color: #087d55 !important;
+}
+
+
+/* =====================================================
+   FORGOT PASSWORD — WHITE THEME
+===================================================== */
+
+.page-container {
+    background: #ffffff !important;
+    color: #202a32 !important;
+}
+
+.page-container .wallet-box {
+    background: #ffffff !important;
+    color: #202a32 !important;
+    border: 1px solid #e1e7eb !important;
+    box-shadow: 0 10px 30px rgba(25,40,50,.07) !important;
+}
+
+.page-container .wallet-box h1 {
+    color: #202a32 !important;
+}
+
+.page-container .wallet-box small,
+.page-container .wallet-box p,
+.page-container .wallet-box label {
+    color: #687780 !important;
+}
+
+.page-container .wallet-box input {
+    background: #ffffff !important;
+    color: #202a32 !important;
+    border-color: #d5dde2 !important;
+}
+
+.page-container .wallet-box input::placeholder {
+    color: #84919a !important;
+}
+
+.page-container .wallet-box a {
+    color: #087d55 !important;
+}
+
+
+/* =====================================================
+   RESET PASSWORD — WHITE THEME
+===================================================== */
+
+body:has(.auth-container) {
+    background: #ffffff !important;
+    color: #202a32 !important;
+}
+
+.auth-container .auth-card {
+    background: #ffffff !important;
+    color: #202a32 !important;
+    border: 1px solid #e1e7eb !important;
+    box-shadow: 0 10px 30px rgba(25,40,50,.07) !important;
+}
+
+.auth-container .brand {
+    color: #087d55 !important;
+}
+
+.auth-container h1 {
+    color: #202a32 !important;
+}
+
+.auth-container .subtitle,
+.auth-container .footer-text {
+    color: #687780 !important;
+}
+
+.auth-container label {
+    color: #34434d !important;
+}
+
+.auth-container input {
+    background: #ffffff !important;
+    color: #202a32 !important;
+    border-color: #d5dde2 !important;
+}
+
+.auth-container input::placeholder {
+    color: #84919a !important;
+}
+
+.auth-container .alert.success {
+    background: #effaf5 !important;
+    border-color: #c6ead9 !important;
+    color: #087d55 !important;
+}
+
+.auth-container .alert.error {
+    background: #fff5f5 !important;
+    border-color: #f0d5d7 !important;
+    color: #a9444c !important;
+}
+
+
+/* RESET PASSWORD — SUCCESS STATE AND BRAND */
+
+.auth-container .brand-logo {
+    color: #202a32 !important;
+}
+
+.auth-container .brand-logo span {
+    color: #087d55 !important;
+}
+
+.auth-container .security-icon {
+    color: #087d55 !important;
+}
+
+.auth-container .success-panel {
+    background: #ffffff !important;
+    color: #202a32 !important;
+    border: 1px solid #ccebdd !important;
+    box-shadow: 0 10px 30px rgba(25,40,50,.07) !important;
+}
+
+.auth-container .success-icon {
+    border-color: #18a875 !important;
+    color: #087d55 !important;
+}
+
+.auth-container .success-panel h2 {
+    color: #202a32 !important;
+}
+
+.auth-container .success-panel p {
+    color: #687780 !important;
+}
+
+.auth-container .back-login,
+.auth-container .reset-login-link {
+    color: #087d55 !important;
+}
+
+.auth-container .password-toggle {
+    color: #087d55 !important;
+}
+
+
+/* =====================================================
+   HOME PAGE — WHITE SPLASH SCREEN
+===================================================== */
+
+#card4me-splash {
+    background: #ffffff !important;
+    color: #202a32 !important;
+}
+
+#card4me-splash .logo {
+    color: #087d55 !important;
+}
+
+#card4me-splash p {
+    color: #687780 !important;
+}
+
+
+/* =====================================================
+   PUBLIC HOME PAGE — WHITE THEME
+===================================================== */
+
+.hero,
+.hero-content,
+.page,
+.page-heading {
+    background: #ffffff !important;
+    color: #202a32 !important;
+}
+
+.hero h1,
+.page-heading h2 {
+    color: #202a32 !important;
+}
+
+.hero p,
+.page-heading p {
+    color: #687780 !important;
+}
+
+.hero small,
+.page-heading small {
+    color: #087d55 !important;
+}
+
+.service-card,
+.dashboard-card {
+    background: #ffffff !important;
+    color: #202a32 !important;
+    border: 1px solid #e1e7eb !important;
+    box-shadow: 0 8px 24px rgba(25,40,50,.06) !important;
+}
+
+.service-card h3,
+.dashboard-card h3 {
+    color: #202a32 !important;
+}
+
+.service-card p,
+.dashboard-card p {
+    color: #687780 !important;
+}
+
+.service-card .service-icon,
+.dashboard-card .service-icon {
+    background: #edf8f3 !important;
+    color: #087d55 !important;
+    border-color: #ccebdd !important;
+}
+
+.service-card:hover,
+.dashboard-card:hover {
+    background: #f8fbf9 !important;
+}
+
+footer {
+    background: #ffffff !important;
+    color: #202a32 !important;
+    border-top: 1px solid #e1e7eb !important;
+}
+
+.footer-content strong {
+    color: #087d55 !important;
+}
+
+.footer-content p,
+.footer-copy {
+    color: #687780 !important;
+}
+
+.footer-links a {
+    color: #34434d !important;
+}
+
+.footer-links a:hover {
+    color: #087d55 !important;
+}
+
+
+/* =====================================================
+   CONTACT PAGE — WHITE THEME
+===================================================== */
+
+.form-card {
+    background: #ffffff !important;
+    color: #202a32 !important;
+    border: 1px solid #e1e7eb !important;
+    box-shadow: 0 8px 24px rgba(25,40,50,.06) !important;
+}
+
+.form-card h2 {
+    color: #202a32 !important;
+}
+
+.form-card p {
+    color: #687780 !important;
+}
+
+.form-card label {
+    color: #34434d !important;
+}
+
+.form-card input,
+.form-card textarea {
+    background: #ffffff !important;
+    color: #202a32 !important;
+    border-color: #d5dde2 !important;
+}
+
+.form-card input::placeholder,
+.form-card textarea::placeholder {
+    color: #84919a !important;
+}
+
+
+/* =====================================================
+   ACCOUNT PAGE — WHITE THEME
+===================================================== */
+
+.account-page {
+    background: #ffffff !important;
+    color: #202a32 !important;
+}
+
+.account-heading h1,
+.account-card h2 {
+    color: #202a32 !important;
+}
+
+.account-heading p,
+.account-detail strong {
+    color: #687780 !important;
+}
+
+.account-heading small {
+    color: #087d55 !important;
+}
+
+.account-card {
+    background: #ffffff !important;
+    color: #202a32 !important;
+    border: 1px solid #e1e7eb !important;
+    box-shadow: 0 8px 24px rgba(25,40,50,.06) !important;
+}
+
+.account-detail {
+    background: #ffffff !important;
+    border-color: #e5e9ec !important;
+}
+
+.account-detail span {
+    color: #202a32 !important;
+}
+
+.account-global-alert,
+.account-alert {
+    color: #34434d !important;
+}
+
+.account-alert.error {
+    background: #fff5f5 !important;
+    border-color: #f0d5d7 !important;
+    color: #a9444c !important;
+}
+
+
+/* ACCOUNT PAGE — REFERRAL AND SECURITY DETAILS */
+
+.account-card > p {
+    color: #687780 !important;
+}
+
+.account-card .form-group label {
+    color: #34434d !important;
+}
+
+.account-card .form-group input {
+    background: #ffffff !important;
+    color: #202a32 !important;
+    border-color: #d5dde2 !important;
+}
+
+.account-card .form-group input::placeholder {
+    color: #84919a !important;
+}
+
+.account-card .transaction-pin-toggle {
+    color: #087d55 !important;
+}
+
+.account-actions .btn-outline {
+    background: #ffffff !important;
+    color: #087d55 !important;
+    border-color: #ccebdd !important;
+}
+
+.account-actions .btn-outline:hover {
+    background: #edf8f3 !important;
+}
+
+
+/* =====================================================
+   AI HELP — COMPLETE WHITE THEME
+===================================================== */
+
+body.ai-help-page {
+    background: #ffffff !important;
+    color: #202a32 !important;
+}
+
+.ai-help-shell {
+    background: #ffffff !important;
+}
+
+.ai-help-card {
+    background: #ffffff !important;
+    color: #202a32 !important;
+    border: 1px solid #e1e7eb !important;
+    box-shadow: 0 10px 35px rgba(25,40,50,.07) !important;
+}
+
+.ai-help-header {
+    background: #ffffff !important;
+    border-bottom-color: #e5e9ec !important;
+}
+
+.ai-help-header h1,
+.ai-help-intro h2 {
+    color: #202a32 !important;
+}
+
+.ai-help-eyebrow,
+.ai-help-icon {
+    color: #087d55 !important;
+}
+
+.ai-help-icon,
+.ai-message-avatar {
+    background: #edf8f3 !important;
+    border-color: #ccebdd !important;
+}
+
+.ai-help-status {
+    background: #effaf5 !important;
+    border-color: #ccebdd !important;
+    color: #087d55 !important;
+}
+
+.ai-help-status span {
+    background: #18a875 !important;
+    box-shadow: none !important;
+}
+
+.ai-help-intro p,
+.ai-message-name,
+.ai-help-disclaimer {
+    color: #687780 !important;
+}
+
+.ai-chat-messages {
+    background: #ffffff !important;
+}
+
+.ai-message-avatar {
+    color: #087d55 !important;
+}
+
+.ai-message-content p {
+    background: #f1f5f3 !important;
+    border-color: #e1e7eb !important;
+    color: #26343d !important;
+}
+
+.ai-message-user .ai-message-content p {
+    background: #edf8f3 !important;
+    border-color: #ccebdd !important;
+    color: #087d55 !important;
+}
+
+.ai-quick-questions {
+    background: #ffffff !important;
+}
+
+.ai-quick-questions button {
+    background: #ffffff !important;
+    border-color: #ccebdd !important;
+    color: #087d55 !important;
+}
+
+.ai-quick-questions button:hover {
+    background: #edf8f3 !important;
+}
+
+.ai-help-form {
+    background: #ffffff !important;
+    border-color: #d5dde2 !important;
+}
+
+.ai-help-form input {
+    background: #ffffff !important;
+    color: #202a32 !important;
+}
+
+.ai-help-form input::placeholder {
+    color: #84919a !important;
+}
+
+
+/* SERVICES PAGE — CALL TO ACTION */
+.services-ending {
+    background: #ffffff !important;
+    color: #202a32 !important;
+    border: 1px solid #e1e7eb !important;
+    box-shadow: 0 8px 24px rgba(25,40,50,.05) !important;
+}
+
+.services-ending h2 {
+    color: #202a32 !important;
+}
+
+.services-ending p {
+    color: #687780 !important;
+}
+
+
+/* =====================================================
+   CHECKOUT / PAYMENT CONFIRMATION — WHITE THEME
+===================================================== */
+
+body:has(.payment-page) {
+    background: #ffffff !important;
+    color: #202a32 !important;
+}
+
+.payment-page {
+    background: #ffffff !important;
+    color: #202a32 !important;
+}
+
+.payment-page > h1 {
+    color: #202a32 !important;
+}
+
+.payment-page > p {
+    color: #687780 !important;
+}
+
+.payment-page > small {
+    color: #087d55 !important;
+}
+
+.payment-status {
+    background: #ffffff !important;
+    border: 1px solid #e1e7eb !important;
+    color: #202a32 !important;
+    box-shadow: 0 8px 24px rgba(25,40,50,.06) !important;
+}
+
+.payment-status span {
+    color: #687780 !important;
+}
+
+.payment-status strong {
+    color: #087d55 !important;
+}
+
+
+/* =====================================================
+   PAYMENT SUCCESS PAGE — WHITE THEME
+===================================================== */
+
+body:has(.payment-status-page) {
+    background: #ffffff !important;
+    color: #202a32 !important;
+}
+
+.payment-status-page {
+    background: #ffffff !important;
+}
+
+.payment-status-card {
+    background: #ffffff !important;
+    color: #202a32 !important;
+    border: 1px solid #e1e7eb !important;
+    box-shadow: 0 12px 35px rgba(25,40,50,.07) !important;
+}
+
+.payment-status-card h1,
+.payment-status-card h2 {
+    color: #202a32 !important;
+}
+
+.payment-status-card > p,
+.payment-status-card p {
+    color: #687780 !important;
+}
+
+.payment-status-icon {
+    background: #edf8f3 !important;
+    color: #087d55 !important;
+}
+
+.payment-details {
+    background: #f8fbf9 !important;
+    border: 1px solid #e1e7eb !important;
+    color: #687780 !important;
+}
+
+.payment-details strong,
+.payment-details span:last-child {
+    color: #202a32 !important;
+}
+
+.payment-details > div {
+    border-bottom-color: #e5e9ec !important;
+}
+
+
+/* DATA PLAN SELECT — WHITE THEME */
+
+.card4me-plan-trigger {
+    background: #ffffff !important;
+    color: #202a32 !important;
+    border-color: #d5dde2 !important;
+}
+
+.card4me-plan-trigger:hover,
+.card4me-plan-select.open .card4me-plan-trigger {
+    background: #f8fbf9 !important;
+    border-color: #18b98b !important;
+}
+
+.card4me-plan-menu {
+    background: #ffffff !important;
+    border-color: #d5dde2 !important;
+    box-shadow: 0 12px 30px rgba(25,40,50,.12) !important;
+}
+
+.card4me-plan-menu button,
+.card4me-plan-menu .card4me-plan-option {
+    color: #34434d !important;
+}
+
+.card4me-plan-menu button:hover,
+.card4me-plan-menu .card4me-plan-option:hover {
+    background: #edf8f3 !important;
+    color: #087d55 !important;
+}
+
+.card4me-plan-arrow {
+    color: #087d55 !important;
+}
+
