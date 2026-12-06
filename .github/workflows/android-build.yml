@@ -90,9 +90,23 @@ jobs:
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: ./gradlew bundleRelease
 
+      - name: Sign and verify Android App Bundle
+        env:
+          ANDROID_KEYSTORE_PATH: ${{ github.workspace }}/android/app/release-keys/card4me-upload-key.jks
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          INPUT="android/app/build/outputs/bundle/release/app-release.aab"
+          OUTPUT="android/app/build/outputs/bundle/release/app-release-signed.aab"
+          test -s "$INPUT"
+          jarsigner -keystore "$ANDROID_KEYSTORE_PATH" -storepass "$ANDROID_KEYSTORE_PASSWORD" -keypass "$ANDROID_KEY_PASSWORD" -signedjar "$OUTPUT" "$INPUT" "$ANDROID_KEY_ALIAS"
+          jarsigner -verify "$OUTPUT"
+          test -s "$OUTPUT"
+
       - name: Upload Android App Bundle
         uses: actions/upload-artifact@v4
         with:
           name: CARD4ME-signed-AAB
-          path: android/app/build/outputs/bundle/release/*.aab
+          path: android/app/build/outputs/bundle/release/app-release-signed.aab
           if-no-files-found: error
