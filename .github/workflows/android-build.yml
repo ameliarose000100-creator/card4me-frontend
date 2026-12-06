@@ -38,6 +38,37 @@ jobs:
       - name: Install frontend dependencies
         run: npm ci
 
+      - name: Prepare Capacitor web assets
+        run: |
+          python3 - <<'PYTHON'
+          from pathlib import Path
+          import shutil
+          import subprocess
+
+          web = Path("www")
+          web.mkdir(exist_ok=True)
+
+          tracked = subprocess.check_output(
+              ["git", "ls-files", "-z"]
+          ).decode().split("\0")
+
+          for name in tracked:
+              path = Path(name)
+              if len(path.parts) == 1 and (
+                  path.suffix in {".html", ".css", ".js"}
+                  or name == "manifest.json"
+              ):
+                  shutil.copy2(path, web / path.name)
+
+          if Path("assets").is_dir():
+              shutil.copytree("assets", web / "assets", dirs_exist_ok=True)
+
+          if not (web / "index.html").is_file():
+              raise SystemExit("ERROR: www/index.html was not created.")
+
+          print("Capacitor web assets prepared successfully.")
+          PYTHON
+
       - name: Sync Capacitor Android project
         run: npx cap sync android
 
