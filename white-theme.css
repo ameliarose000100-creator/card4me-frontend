@@ -2057,3 +2057,46 @@ body > main,
     color: #ffffff !important;
 }
 
+
+/* HOMEPAGE — OVERRIDE DARK GLOBAL FOUNDATION */
+
+html:has(body > main) {
+    background: #ffffff !important;
+    color-scheme: light !important;
+}
+
+body:has(> main) {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #202a32 !important;
+}
+
+body:has(> main) > main,
+body:has(> main) > main > .hero,
+body:has(> main) > main > .page,
+body:has(> main) > main > #services {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #202a32 !important;
+}
+
+body:has(> main) .page-heading h2,
+body:has(> main) .section-heading h2,
+body:has(> main) .service-card h3 {
+    color: #202a32 !important;
+}
+
+body:has(> main) .page-heading p,
+body:has(> main) .section-heading p,
+body:has(> main) .service-card p {
+    color: #687780 !important;
+}
+
+body:has(> main) .service-card {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #202a32 !important;
+    border: 1px solid #e1e7eb !important;
+    box-shadow: 0 8px 24px rgba(25,40,50,.06) !important;
+}
+
