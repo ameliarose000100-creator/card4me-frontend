@@ -6,6 +6,5 @@ backend/
 *.db
 
 node_modules/
-android/
 resources/
 www/
