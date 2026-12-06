@@ -2100,3 +2100,83 @@ body:has(> main) .service-card {
     box-shadow: 0 8px 24px rgba(25,40,50,.06) !important;
 }
 
+
+/* =====================================================
+   CARD4ME — PLATFORM-WIDE WHITE SURFACE ENFORCEMENT
+===================================================== */
+
+html {
+    background: #ffffff !important;
+    color-scheme: light !important;
+}
+
+body,
+body > main,
+body main,
+body header,
+body footer,
+body section,
+body article,
+body .page,
+body .hero,
+body .site-header,
+body .nav,
+body .nav-links,
+body .menu,
+body [class*="card"],
+body [class*="panel"],
+body [class*="box"],
+body [class*="balance"],
+body [class*="section"],
+body [class*="container"],
+body [class*="modal"],
+body [class*="transaction"],
+body [class*="service"],
+body [class*="toolbar"],
+body [class*="details"] {
+    background-color: #ffffff !important;
+    background-image: none !important;
+    color: #202a32 !important;
+    border-color: #e1e7eb;
+}
+
+/* Readable text */
+body h1,
+body h2,
+body h3,
+body h4,
+body p,
+body label,
+body td,
+body th,
+body .description {
+    color: #202a32 !important;
+}
+
+/* Form controls */
+body input,
+body select,
+body textarea {
+    background: #ffffff !important;
+    color: #202a32 !important;
+    border-color: #d5dde2 !important;
+    color-scheme: light !important;
+}
+
+/* Preserve CARD4ME green branding and primary actions */
+body .btn:not(.secondary-btn),
+body button:not(.secondary-btn),
+body .welcome-modal-button,
+body .go-login-button {
+    background-color: #18b978 !important;
+    color: #ffffff !important;
+}
+
+body .logo-mark,
+body .hero h1 span,
+body .section-kicker,
+body .service-icon,
+body .card-icon {
+    color: #087d55 !important;
+}
+
